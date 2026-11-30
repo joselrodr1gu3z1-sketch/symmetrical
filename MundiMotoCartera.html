@@ -1,1 +1,1885 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundimoto Valledupar - Cartera</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --accent-soft: #fef2f2;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --radius: 10px;
+    }
 
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #181b21;
+      --surface-alt: #20242c;
+      --border: #2e3440;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --ok-bg: rgba(22, 101, 52, 0.28);
+      --ok-text: #86efac;
+      --warn-bg: rgba(146, 64, 14, 0.28);
+      --warn-text: #fcd34d;
+      --danger-bg: rgba(153, 27, 27, 0.32);
+      --danger-text: #fca5a5;
+      --info-bg: rgba(7, 89, 133, 0.3);
+      --info-text: #7dd3fc;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .sync-pill.cloud .sync-dot { background: #16a34a; }
+    .sync-pill.local .sync-dot { background: #ea580c; }
+
+    .storage-banner {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.82rem;
+      padding: 7px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+
+    .storage-banner.visible { display: block; }
+
+    nav {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tab-count {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    main {
+      max-width: 1320px;
+      margin: 18px auto 40px;
+      padding: 0 16px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card {
+      border-left: 4px solid var(--accent);
+    }
+
+    .kpi-card.warn { border-left-color: #d97706; }
+    .kpi-card.info { border-left-color: #0284c7; }
+    .kpi-card.dark { border-left-color: #4b5563; }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+    }
+
+    .btn-danger {
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border-color: transparent;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .toolbar-inputs input { max-width: 300px; }
+    .toolbar-inputs select { max-width: 190px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface-alt); }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-vencida { background: var(--danger-bg); color: var(--danger-text); }
+    .badge-por-vencer { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-al-dia { background: var(--info-bg); color: var(--info-text); }
+    .badge-pagada { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-tag { background: var(--accent-soft); color: var(--accent); margin-left: 4px; }
+
+    .actions-cell {
+      display: flex;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 26px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .support-preview {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .support-preview img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #111827;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .dash-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">MV</div>
+        <div>
+          <h1>Mundimoto Valledupar - Cartera</h1>
+          <small>Control de facturas, abonos, gastos fijos y soportes</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="syncPill" class="sync-pill local">
+          <span class="sync-dot"></span>
+          <span id="syncText">Iniciando almacenamiento...</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnResetDemo" title="Restaurar datos precargados de Dic/Ene">Restaurar Dic/Ene</button>
+        <button type="button" class="btn btn-sm" id="btnTheme">Modo oscuro</button>
+      </div>
+    </div>
+    <div id="storageBanner" class="storage-banner"></div>
+    <nav id="mainNav">
+      <button type="button" class="tab-btn active" data-tab="tablero">Tablero</button>
+      <button type="button" class="tab-btn" data-tab="registros">Registros</button>
+      <button type="button" class="tab-btn" data-tab="facturas">Facturas <span class="tab-count" id="cntFacturas">0</span></button>
+      <button type="button" class="tab-btn" data-tab="abonos">Abonos <span class="tab-count" id="cntAbonos">0</span></button>
+      <button type="button" class="tab-btn" data-tab="gastos">Gastos fijos <span class="tab-count" id="cntGastos">0</span></button>
+      <button type="button" class="tab-btn" data-tab="proveedores">Proveedores <span class="tab-count" id="cntProveedores">0</span></button>
+      <button type="button" class="tab-btn" data-tab="archivador">Archivador <span class="tab-count" id="cntArchivador">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. TABLERO -->
+    <section id="sec-tablero" class="section active">
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-label">Deuda vencida</div>
+          <div class="kpi-value" id="kpiVencida">$0</div>
+          <div class="kpi-sub" id="kpiVencidaSub">0 facturas vencidas (sin concesionario)</div>
+        </div>
+        <div class="card kpi-card warn">
+          <div class="kpi-label">Por vencer (7 días)</div>
+          <div class="kpi-value" id="kpiPorVencer">$0</div>
+          <div class="kpi-sub" id="kpiPorVencerSub">0 facturas próximas (sin concesionario)</div>
+        </div>
+        <div class="card kpi-card info">
+          <div class="kpi-label">Gastos fijos pendientes</div>
+          <div class="kpi-value" id="kpiGastosPend">$0</div>
+          <div class="kpi-sub" id="kpiGastosPendSub">0 conceptos pendientes del mes</div>
+        </div>
+        <div class="card kpi-card dark">
+          <div class="kpi-label">Deuda total activa</div>
+          <div class="kpi-value" id="kpiDeudaTotal">$0</div>
+          <div class="kpi-sub" id="kpiDeudaTotalSub">Excluye facturas de origen CONCESIONARIO</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="section-title">
+            <span>Resumen por mes de vencimiento</span>
+            <small style="color:var(--text-muted);font-weight:500;">Sin concesionario</small>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mes vencimiento</th>
+                  <th class="num">Facturado neto</th>
+                  <th class="num">Pagado</th>
+                  <th class="num">Saldo</th>
+                </tr>
+              </thead>
+              <tbody id="tbResumenMes"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>Saldo activo por proveedor</span>
+            <small style="color:var(--text-muted);font-weight:500;">Ordenado por mayor saldo</small>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Proveedor</th>
+                  <th class="num">Facturas</th>
+                  <th class="num">Saldo pendiente</th>
+                </tr>
+              </thead>
+              <tbody id="tbResumenProv"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REGISTROS -->
+    <section id="sec-registros" class="section">
+      <div class="forms-grid">
+        <!-- Nueva Factura -->
+        <div class="card">
+          <div class="section-title"><span>Nueva factura de proveedor</span></div>
+          <form id="formFactura">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fNumero">N.º de factura *</label>
+                <input type="text" id="fNumero" required placeholder="Ej: 3540163" />
+              </div>
+              <div class="form-group">
+                <label for="fFcv">FCV / Facturación</label>
+                <input type="text" id="fFcv" placeholder="Ej: FCV-004490" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fProveedor">Proveedor *</label>
+                <input type="text" id="fProveedor" list="listaProveedores" required placeholder="Selecciona o escribe" />
+                <datalist id="listaProveedores"></datalist>
+              </div>
+              <div class="form-group">
+                <label for="fOrigen">Origen</label>
+                <select id="fOrigen">
+                  <option value="">Sin etiqueta</option>
+                  <option value="MAICAO">MAICAO</option>
+                  <option value="CONCESIONARIO">CONCESIONARIO</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fLlegada">Fecha llegada</label>
+                <input type="date" id="fLlegada" />
+              </div>
+              <div class="form-group">
+                <label for="fVencimiento">Fecha vencimiento *</label>
+                <input type="date" id="fVencimiento" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fValor">Valor original (COP) *</label>
+              <input type="number" id="fValor" min="0" step="1" required placeholder="0" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fNotasCredito">Notas crédito (COP)</label>
+                <input type="number" id="fNotasCredito" min="0" step="1" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="fDescuento">Descuento (COP)</label>
+                <input type="number" id="fDescuento" min="0" step="1" value="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fSoporteFile">Soporte (foto cámara/galería o PDF)</label>
+              <input type="file" id="fSoporteFile" accept="image/*,application/pdf" />
+            </div>
+            <div class="form-group">
+              <label for="fSoporteUrl">O enlace externo del soporte (opcional)</label>
+              <input type="url" id="fSoporteUrl" placeholder="https://..." />
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar factura</button>
+          </form>
+        </div>
+
+        <!-- Nuevo Abono -->
+        <div class="card">
+          <div class="section-title"><span>Nuevo abono a factura</span></div>
+          <form id="formAbono">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="aFecha">Fecha del abono *</label>
+                <input type="date" id="aFecha" required />
+              </div>
+              <div class="form-group">
+                <label for="aFactura">N.º de factura *</label>
+                <input type="text" id="aFactura" list="listaFacturasActivas" required placeholder="Busca n.º factura" />
+                <datalist id="listaFacturasActivas"></datalist>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="aMonto">Monto abonado (COP) *</label>
+                <input type="number" id="aMonto" min="1" step="1" required placeholder="0" />
+              </div>
+              <div class="form-group">
+                <label for="aMedio">Medio de pago *</label>
+                <select id="aMedio" required>
+                  <option value="Transferencia Bancolombia">Transferencia Bancolombia</option>
+                  <option value="PSE">PSE</option>
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="Consignación">Consignación</option>
+                  <option value="Nequi / Daviplata">Nequi / Daviplata</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="aSoporteFile">Comprobante (foto cámara/galería o PDF)</label>
+              <input type="file" id="aSoporteFile" accept="image/*,application/pdf" />
+            </div>
+            <div class="form-group">
+              <label for="aSoporteUrl">O enlace externo del comprobante</label>
+              <input type="url" id="aSoporteUrl" placeholder="https://..." />
+            </div>
+            <button type="submit" class="btn btn-primary">Registrar abono</button>
+          </form>
+        </div>
+
+        <!-- Nuevo Gasto Fijo -->
+        <div class="card">
+          <div class="section-title"><span>Nuevo gasto fijo</span></div>
+          <form id="formGasto">
+            <div class="form-group">
+              <label for="gConcepto">Concepto *</label>
+              <input type="text" id="gConcepto" required placeholder="Ej: Arriendo local, Energía, Internet" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gDiaCorte">Día de corte (1-31) *</label>
+                <input type="number" id="gDiaCorte" min="1" max="31" required placeholder="15" />
+              </div>
+              <div class="form-group">
+                <label for="gValor">Valor (COP) *</label>
+                <input type="number" id="gValor" min="0" step="1" required placeholder="0" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gCuenta">Cuenta / Medio</label>
+                <input type="text" id="gCuenta" placeholder="Ej: Bancolombia Ahorros" />
+              </div>
+              <div class="form-group">
+                <label for="gEstado">Estado inicial</label>
+                <select id="gEstado">
+                  <option value="PENDIENTE">PENDIENTE</option>
+                  <option value="PAGADO">PAGADO</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="gSoporteFile">Soporte / Recibo (foto o PDF)</label>
+              <input type="file" id="gSoporteFile" accept="image/*,application/pdf" />
+            </div>
+            <div class="form-group">
+              <label for="gSoporteUrl">O enlace externo del recibo</label>
+              <input type="url" id="gSoporteUrl" placeholder="https://..." />
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar gasto fijo</button>
+          </form>
+        </div>
+
+        <!-- Nuevo Proveedor -->
+        <div class="card">
+          <div class="section-title"><span>Nuevo proveedor</span></div>
+          <form id="formProveedor">
+            <div class="form-group">
+              <label for="pNombre">Nombre del proveedor *</label>
+              <input type="text" id="pNombre" required placeholder="Ej: HA BICICLETA" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pBanco">Banco</label>
+                <input type="text" id="pBanco" placeholder="Ej: Bancolombia, Davivienda" />
+              </div>
+              <div class="form-group">
+                <label for="pCuenta">N.º de cuenta / convenio</label>
+                <input type="text" id="pCuenta" placeholder="Ej: Ahorros 123-456789-00" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="pPlazo">Plazo habitual (días)</label>
+              <input type="number" id="pPlazo" min="0" step="1" placeholder="30" />
+            </div>
+            <div class="form-group">
+              <label for="pNota">Nota / Contacto</label>
+              <textarea id="pNota" rows="2" placeholder="Asesor comercial, correo o condiciones de descuento"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar proveedor</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FACTURAS -->
+    <section id="sec-facturas" class="section">
+      <div class="toolbar">
+        <div class="toolbar-inputs">
+          <input type="search" id="searchFacturas" placeholder="Buscar por n.º factura, FCV, proveedor u origen..." />
+          <select id="filterEstadoFactura">
+            <option value="">Todos los estados activos</option>
+            <option value="VENCIDA">VENCIDA</option>
+            <option value="POR VENCER">POR VENCER (≤ 7 días)</option>
+            <option value="AL DÍA">AL DÍA</option>
+          </select>
+          <select id="filterOrigenFactura">
+            <option value="">Todos los orígenes</option>
+            <option value="NORMAL">Sin etiqueta</option>
+            <option value="MAICAO">MAICAO</option>
+            <option value="CONCESIONARIO">CONCESIONARIO</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>N.º Factura</th>
+              <th>FCV</th>
+              <th>Proveedor</th>
+              <th>Llegada</th>
+              <th>Vencimiento</th>
+              <th class="num">Valor</th>
+              <th class="num">NC / Desc.</th>
+              <th class="num">Pagado</th>
+              <th class="num">Saldo</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbFacturas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. ABONOS -->
+    <section id="sec-abonos" class="section">
+      <div class="toolbar">
+        <div class="toolbar-inputs">
+          <input type="search" id="searchAbonos" placeholder="Buscar por n.º factura, proveedor o medio de pago..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>N.º Factura</th>
+              <th>Proveedor</th>
+              <th>Medio</th>
+              <th class="num">Monto</th>
+              <th>Soporte</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbAbonos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. GASTOS FIJOS -->
+    <section id="sec-gastos" class="section">
+      <div class="toolbar">
+        <div class="toolbar-inputs">
+          <input type="search" id="searchGastos" placeholder="Buscar por concepto o cuenta..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Día corte</th>
+              <th>Próximo vencimiento</th>
+              <th>Cuenta</th>
+              <th class="num">Valor</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbGastos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. PROVEEDORES -->
+    <section id="sec-proveedores" class="section">
+      <div class="toolbar">
+        <div class="toolbar-inputs">
+          <input type="search" id="searchProveedores" placeholder="Buscar por nombre, banco, cuenta o nota..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Proveedor</th>
+              <th>Banco</th>
+              <th>Cuenta / Convenio</th>
+              <th>Plazo</th>
+              <th>Nota</th>
+              <th class="num">Saldo activo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbProveedores"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. ARCHIVADOR -->
+    <section id="sec-archivador" class="section">
+      <div class="toolbar">
+        <div class="toolbar-inputs">
+          <input type="search" id="searchArchivador" placeholder="Buscar factura pagada por n.º, FCV o proveedor..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>N.º Factura</th>
+              <th>FCV</th>
+              <th>Proveedor</th>
+              <th>Vencimiento</th>
+              <th class="num">Valor neto</th>
+              <th class="num">Total pagado</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbArchivador"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="font-size:1rem;">Detalle</h3>
+        <button type="button" class="btn btn-sm" id="btnCloseModal">Cerrar</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. DATOS PRECARGADOS REALES (DICIEMBRE Y ENERO - SIN DUPLICADOS)
+      ===================================================================== */
+      const SEED_FACTURAS = [
+        { id: "fac_01", numero: "3011671", fcv: "", proveedor: "WINGS", origen: "", llegada: "2026-10-28", vencimiento: "2026-11-28", valor: 7885608, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_02", numero: "516615", fcv: "", proveedor: "MEGACOMERCIAL", origen: "", llegada: "2026-10-28", vencimiento: "2026-11-28", valor: 7561040, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_03", numero: "3540163", fcv: "FCV-004490", proveedor: "HA BICICLETA", origen: "", llegada: "2026-10-05", vencimiento: "2026-12-01", valor: 2017724, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_04", numero: "P641725592", fcv: "FVC- 004587", proveedor: "AKT ACEITE", origen: "", llegada: "2026-10-19", vencimiento: "2026-12-01", valor: 1327407, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_05", numero: "3542517", fcv: "FCV-004539", proveedor: "HA BICICLETA", origen: "", llegada: "2026-10-08", vencimiento: "2026-12-03", valor: 1024646, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_06", numero: "P641725764", fcv: "FVC- 004586", proveedor: "AKT ACEITE", origen: "", llegada: "2026-10-20", vencimiento: "2026-12-03", valor: 5683033, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_07", numero: "P0861885051", fcv: "FCV-004534", proveedor: "AKT", origen: "", llegada: "2026-10-07", vencimiento: "2026-12-04", valor: 2269496, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_08", numero: "P0861885037", fcv: "FCV-004535", proveedor: "AKT", origen: "", llegada: "2026-10-07", vencimiento: "2026-12-04", valor: 4296923, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_09", numero: "19466", fcv: "FCV-04576", proveedor: "LEN", origen: "", llegada: "2026-10-15", vencimiento: "2026-12-05", valor: 10567437, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_10", numero: "3544791", fcv: "FCV-004538", proveedor: "HA BICICLETA", origen: "", llegada: "2026-10-14", vencimiento: "2026-12-07", valor: 2665991, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_11", numero: "FEJR34398", fcv: "FCV-004542", proveedor: "JAPAN Y RACER", origen: "", llegada: "2026-10-15", vencimiento: "2026-12-07", valor: 4743933, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_12", numero: "P0861886088", fcv: "FCV-004541", proveedor: "AKT", origen: "", llegada: "2026-10-09", vencimiento: "2026-12-07", valor: 8496225, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_13", numero: "3545684", fcv: "FCV-004569", proveedor: "HA BICICLETA", origen: "", llegada: "2026-10-13", vencimiento: "2026-12-08", valor: 2472087, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_14", numero: "GEO2917", fcv: "FCV-004774", proveedor: "GEOMOTOS", origen: "", llegada: "2026-10-30", vencimiento: "2026-12-09", valor: 3309188, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_15", numero: "CO466247", fcv: "FCV-004775", proveedor: "UMA", origen: "", llegada: "2026-11-12", vencimiento: "2026-12-09", valor: 12098726, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_16", numero: "MOE342694", fcv: "FCV-004785", proveedor: "VITRIX", origen: "", llegada: "2026-11-19", vencimiento: "2026-12-10", valor: 5308307, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_17", numero: "3547955", fcv: "FCV- 004572", proveedor: "HA BICICLETA", origen: "", llegada: "2026-10-16", vencimiento: "2026-12-13", valor: 2675862, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_18", numero: "3011766", fcv: "FCV-004780", proveedor: "WINGS", origen: "", llegada: "2026-11-13", vencimiento: "2026-12-13", valor: 7099718, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_19", numero: "753", fcv: "AE-22191", proveedor: "HEAVEN", origen: "", llegada: "2026-11-18", vencimiento: "2026-12-13", valor: 2142500, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_20", numero: "3549124", fcv: "FCV- 004585", proveedor: "HA BICICLETA", origen: "", llegada: "2026-10-19", vencimiento: "2026-12-14", valor: 1575260, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_21", numero: "456818", fcv: "FCV-004660", proveedor: "AKITA", origen: "", llegada: "2026-10-23", vencimiento: "2026-12-16", valor: 6108834, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_22", numero: "524370", fcv: "FCV-004784", proveedor: "MEGACOMERCIAL", origen: "", llegada: "2026-11-18", vencimiento: "2026-12-17", valor: 8564977, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_23", numero: "3553451", fcv: "FCV-004644", proveedor: "HA BICICLETA", origen: "", llegada: "2026-10-23", vencimiento: "2026-12-20", valor: 1871380, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_24", numero: "456908", fcv: "FVC-004663", proveedor: "AKITA", origen: "", llegada: "2026-10-30", vencimiento: "2026-12-20", valor: 6817289, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_25", numero: "3554214", fcv: "FCV-004661", proveedor: "HA BICICLETA", origen: "", llegada: "2026-10-23", vencimiento: "2026-12-21", valor: 1478628, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_26", numero: "P0861893527", fcv: "FVC- 004662", proveedor: "AKT", origen: "", llegada: "2026-10-27", vencimiento: "2026-12-25", valor: 4074937, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_27", numero: "3562106", fcv: "FCV-004708", proveedor: "HA BICICLETA", origen: "", llegada: "2026-11-03", vencimiento: "2026-12-30", valor: 2027029, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_28", numero: "MT0236061", fcv: "FCV-004788", proveedor: "UNI2", origen: "", llegada: "2026-11-20", vencimiento: "2026-12-14", valor: 5511604, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_29", numero: "SIN-NUM-TRANS-15DIC", fcv: "", proveedor: "TRANSPORTADOR", origen: "", llegada: "2026-11-19", vencimiento: "2026-12-15", valor: 2800000, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_30", numero: "MJM17035", fcv: "FCV-004799", proveedor: "MOTOS JAPONI", origen: "", llegada: "2026-11-24", vencimiento: "2026-12-05", valor: 320000, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        // ENERO
+        { id: "fac_31", numero: "457231", fcv: "FCV-004773", proveedor: "AKITA", origen: "", llegada: "2026-11-12", vencimiento: "2027-01-04", valor: 6744142, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_32", numero: "3566834", fcv: "FVC-004777", proveedor: "HA BICICLETA", origen: "", llegada: "2026-11-12", vencimiento: "2027-01-07", valor: 2354483, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_33", numero: "3570497", fcv: "FCV-004778", proveedor: "HA BICICLETA", origen: "", llegada: "2026-11-17", vencimiento: "2027-01-12", valor: 2911268, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_34", numero: "3573447", fcv: "FCV-004783", proveedor: "HA BICICLETA", origen: "", llegada: "", vencimiento: "2027-01-17", valor: 2213534, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_35", numero: "P0641732727", fcv: "FCV-004787", proveedor: "AKT ACEITE", origen: "", llegada: "2026-11-20", vencimiento: "2027-01-03", valor: 1286773, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_36", numero: "P0641732721", fcv: "FCV-004786", proveedor: "AKT ACEITE", origen: "", llegada: "2026-11-20", vencimiento: "2027-01-13", valor: 3711656, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_37", numero: "P0861903402", fcv: "", proveedor: "AKT", origen: "", llegada: "2026-11-21", vencimiento: "2027-01-10", valor: 5345483, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_38", numero: "699870", fcv: "", proveedor: "REDLLANTA", origen: "", llegada: "2026-11-20", vencimiento: "2027-01-15", valor: 572274, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_39", numero: "23170", fcv: "FCV-004796", proveedor: "LEN", origen: "", llegada: "2026-11-21", vencimiento: "2027-01-05", valor: 9748015, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_40", numero: "3576098", fcv: "FCV-004797", proveedor: "HA BICICLETA", origen: "", llegada: "2026-11-23", vencimiento: "2027-01-20", valor: 1004314, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" },
+        { id: "fac_41", numero: "699868", fcv: "FCV-004798", proveedor: "REDLLANTA", origen: "", llegada: "2026-11-24", vencimiento: "2027-01-17", valor: 6272291, notasCredito: 0, descuento: 0, soporteId: "", soporteUrl: "" }
+      ];
+
+      const SEED_PROVEEDORES = [
+        { id: "prov_01", nombre: "WINGS", banco: "", cuenta: "", plazo: 30, nota: "Proveedor repuestos" },
+        { id: "prov_02", nombre: "MEGACOMERCIAL", banco: "", cuenta: "", plazo: 30, nota: "" },
+        { id: "prov_03", nombre: "HA BICICLETA", banco: "", cuenta: "", plazo: 55, nota: "" },
+        { id: "prov_04", nombre: "AKT ACEITE", banco: "", cuenta: "", plazo: 45, nota: "Lubricantes" },
+        { id: "prov_05", nombre: "AKT", banco: "", cuenta: "", plazo: 55, nota: "" },
+        { id: "prov_06", nombre: "LEN", banco: "", cuenta: "", plazo: 45, nota: "" },
+        { id: "prov_07", nombre: "JAPAN Y RACER", banco: "", cuenta: "", plazo: 50, nota: "" },
+        { id: "prov_08", nombre: "GEOMOTOS", banco: "", cuenta: "", plazo: 40, nota: "" },
+        { id: "prov_09", nombre: "UMA", banco: "", cuenta: "", plazo: 30, nota: "" },
+        { id: "prov_10", nombre: "VITRIX", banco: "", cuenta: "", plazo: 20, nota: "" },
+        { id: "prov_11", nombre: "HEAVEN", banco: "", cuenta: "", plazo: 25, nota: "" },
+        { id: "prov_12", nombre: "AKITA", banco: "", cuenta: "", plazo: 50, nota: "" },
+        { id: "prov_13", nombre: "UNI2", banco: "", cuenta: "", plazo: 25, nota: "" },
+        { id: "prov_14", nombre: "TRANSPORTADOR", banco: "", cuenta: "", plazo: 25, nota: "Fletes y transporte" },
+        { id: "prov_15", nombre: "MOTOS JAPONI", banco: "", cuenta: "", plazo: 15, nota: "" },
+        { id: "prov_16", nombre: "REDLLANTA", banco: "", cuenta: "", plazo: 55, nota: "Llantas" }
+      ];
+
+      /* =====================================================================
+         2. ESTADO GLOBAL Y CAPA DE ALMACENAMIENTO (ARTIFACT DB + LOCALSTORAGE)
+      ===================================================================== */
+      const LS_KEYS = {
+        facturas: "mv_cartera_facturas_v1",
+        abonos: "mv_cartera_abonos_v1",
+        gastos_fijos: "mv_cartera_gastos_v1",
+        proveedores: "mv_cartera_proveedores_v1",
+        files: "mv_cartera_files_v1",
+        theme: "mv_cartera_theme_v1"
+      };
+
+      const state = {
+        facturas: [],
+        abonos: [],
+        gastos_fijos: [],
+        proveedores: [],
+        storageMode: "local"
+      };
+
+      const copFmt = new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+      });
+
+      function formatCOP(val) {
+        return copFmt.format(Math.round(Number(val) || 0));
+      }
+
+      function escapeHTML(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseDateLocal(iso) {
+        if (!iso || typeof iso !== "string") return null;
+        const parts = iso.split("-");
+        if (parts.length !== 3) return null;
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function formatDateCO(iso) {
+        const d = parseDateLocal(iso);
+        if (!d || isNaN(d.getTime())) return "—";
+        return d.toLocaleDateString("es-CO", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove("show"), 2800);
+      }
+
+      /* Detección de API de base de datos del Artifact */
+      function getArtifactDB() {
+        const w = window;
+        if (w.artifactDb && typeof w.artifactDb.collection === "function") return w.artifactDb;
+        if (w.db && typeof w.db.collection === "function") return w.db;
+        return null;
+      }
+
+      function getArtifactStorage() {
+        const w = window;
+        if (w.artifactFiles && typeof w.artifactFiles.upload === "function") return w.artifactFiles;
+        if (w.artifactStorage && typeof w.artifactStorage.upload === "function") return w.artifactStorage;
+        return null;
+      }
+
+      function setSyncStatus(mode, label, bannerMsg) {
+        state.storageMode = mode;
+        const pill = document.getElementById("syncPill");
+        const text = document.getElementById("syncText");
+        const banner = document.getElementById("storageBanner");
+        pill.className = "sync-pill " + mode;
+        text.textContent = label;
+        if (bannerMsg) {
+          banner.textContent = bannerMsg;
+          banner.classList.add("visible");
+        } else {
+          banner.classList.remove("visible");
+        }
+      }
+
+      function saveLocalCollection(colName) {
+        try {
+          localStorage.setItem(LS_KEYS[colName], JSON.stringify(state[colName]));
+        } catch (e) {
+          showToast("Aviso: espacio local limitado al guardar respaldo.");
+        }
+      }
+
+      function loadLocalFallback(forceSeed) {
+        const rawFac = localStorage.getItem(LS_KEYS.facturas);
+        const rawProv = localStorage.getItem(LS_KEYS.proveedores);
+        const rawAbo = localStorage.getItem(LS_KEYS.abonos);
+        const rawGas = localStorage.getItem(LS_KEYS.gastos_fijos);
+
+        if (forceSeed || (!rawFac && !rawProv)) {
+          state.facturas = JSON.parse(JSON.stringify(SEED_FACTURAS));
+          state.proveedores = JSON.parse(JSON.stringify(SEED_PROVEEDORES));
+          state.abonos = [];
+          state.gastos_fijos = [];
+          saveLocalCollection("facturas");
+          saveLocalCollection("proveedores");
+          saveLocalCollection("abonos");
+          saveLocalCollection("gastos_fijos");
+        } else {
+          state.facturas = rawFac ? JSON.parse(rawFac) : [];
+          state.proveedores = rawProv ? JSON.parse(rawProv) : [];
+          state.abonos = rawAbo ? JSON.parse(rawAbo) : [];
+          state.gastos_fijos = rawGas ? JSON.parse(rawGas) : [];
+        }
+      }
+
+      async function persistItem(colName, item) {
+        const idx = state[colName].findIndex((x) => x.id === item.id);
+        if (idx >= 0) state[colName][idx] = item;
+        else state[colName].unshift(item);
+
+        saveLocalCollection(colName);
+
+        const adb = getArtifactDB();
+        if (adb && state.storageMode === "cloud") {
+          try {
+            await adb.collection(colName).doc(item.id).set(item);
+          } catch (err) {
+            setSyncStatus(
+              "local",
+              "Guardado local (localStorage)",
+              "No se pudo sincronizar con la base de datos del artifact. Los cambios se están guardando localmente en este navegador."
+            );
+          }
+        }
+        renderAll();
+      }
+
+      async function removeItem(colName, id) {
+        state[colName] = state[colName].filter((x) => x.id !== id);
+        saveLocalCollection(colName);
+
+        const adb = getArtifactDB();
+        if (adb && state.storageMode === "cloud") {
+          try {
+            await adb.collection(colName).doc(id).delete();
+          } catch (err) {
+            setSyncStatus(
+              "local",
+              "Guardado local (localStorage)",
+              "Sin conexión con la base de datos compartida. Operando en respaldo local."
+            );
+          }
+        }
+        renderAll();
+      }
+
+      async function initDatabase() {
+        const adb = getArtifactDB();
+        if (!adb) {
+          loadLocalFallback(false);
+          setSyncStatus(
+            "local",
+            "Guardado local (localStorage)",
+            "Base de datos compartida del artifact no disponible en este entorno. Los datos se están guardando en localStorage de este navegador (41 facturas de Dic/Ene precargadas)."
+          );
+          renderAll();
+          return;
+        }
+
+        try {
+          const collections = ["facturas", "abonos", "gastos_fijos", "proveedores"];
+          let totalRemote = 0;
+
+          for (const col of collections) {
+            const snap = await adb.collection(col).get();
+            const docs = [];
+            snap.forEach((d) => docs.push({ id: d.id, ...d.data() }));
+            state[col] = docs;
+            totalRemote += docs.length;
+            saveLocalCollection(col);
+
+            if (typeof adb.collection(col).onSnapshot === "function") {
+              adb.collection(col).onSnapshot((liveSnap) => {
+                const liveDocs = [];
+                liveSnap.forEach((d) => liveDocs.push({ id: d.id, ...d.data() }));
+                state[col] = liveDocs;
+                saveLocalCollection(col);
+                renderAll();
+              });
+            }
+          }
+
+          if (totalRemote === 0) {
+            for (const f of SEED_FACTURAS) {
+              await adb.collection("facturas").doc(f.id).set(f);
+            }
+            for (const p of SEED_PROVEEDORES) {
+              await adb.collection("proveedores").doc(p.id).set(p);
+            }
+            state.facturas = JSON.parse(JSON.stringify(SEED_FACTURAS));
+            state.proveedores = JSON.parse(JSON.stringify(SEED_PROVEEDORES));
+          }
+
+          setSyncStatus("cloud", "Sincronizado en tiempo real (Artifact DB)", "");
+          renderAll();
+        } catch (err) {
+          loadLocalFallback(false);
+          setSyncStatus(
+            "local",
+            "Guardado local (localStorage)",
+            "No hubo permisos o conexión con la base de datos del artifact. Se activó el respaldo local en localStorage."
+          );
+          renderAll();
+        }
+      }
+
+      /* =====================================================================
+         3. COMPRESIÓN DE IMÁGENES (MÁX 1600 PX, JPEG) Y SOPORTES
+      ===================================================================== */
+      function compressImageToJPEG(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const MAX_DIM = 1600;
+              let w = img.width;
+              let h = img.height;
+              if (w > MAX_DIM || h > MAX_DIM) {
+                if (w >= h) {
+                  h = Math.round((h * MAX_DIM) / w);
+                  w = MAX_DIM;
+                } else {
+                  w = Math.round((w * MAX_DIM) / h);
+                  h = MAX_DIM;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+              canvas.toBlob(
+                (blob) => resolve({ blob, dataUrl, mime: "image/jpeg", name: file.name.replace(/\.[^.]+$/, "") + ".jpg" }),
+                "image/jpeg",
+                0.82
+              );
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function readFileAsDataURL(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve({ blob: file, dataUrl: reader.result, mime: file.type || "application/pdf", name: file.name });
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function getLocalFilesMap() {
+        try {
+          return JSON.parse(localStorage.getItem(LS_KEYS.files) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveLocalFileEntry(id, payload) {
+        const map = getLocalFilesMap();
+        map[id] = payload;
+        try {
+          localStorage.setItem(LS_KEYS.files, JSON.stringify(map));
+        } catch (e) {
+          showToast("El archivo es muy pesado para almacenamiento local; usa un enlace externo si falla.");
+        }
+      }
+
+      async function processAndStoreSupport(fileInput, urlInput) {
+        const file = fileInput && fileInput.files && fileInput.files[0];
+        const extUrl = urlInput ? urlInput.value.trim() : "";
+
+        if (!file) {
+          return { soporteId: "", soporteUrl: extUrl };
+        }
+
+        const isImg = file.type && file.type.startsWith("image/");
+        const processed = isImg ? await compressImageToJPEG(file) : await readFileAsDataURL(file);
+
+        const storage = getArtifactStorage();
+        if (storage) {
+          try {
+            const res = await storage.upload(processed.blob, { filename: processed.name, contentType: processed.mime });
+            const remoteId = typeof res === "string" ? res : (res.id || res.fileId || res.url);
+            return { soporteId: remoteId, soporteUrl: extUrl };
+          } catch (e) {
+            showToast("Sin permiso de subida remota; soporte guardado en respaldo local.");
+          }
+        }
+
+        const localId = uid("sup");
+        saveLocalFileEntry(localId, {
+          name: processed.name,
+          mime: processed.mime,
+          dataUrl: processed.dataUrl
+        });
+        return { soporteId: localId, soporteUrl: extUrl };
+      }
+
+      /* =====================================================================
+         4. CÁLCULOS FINANCIEROS Y DE ESTADOS
+      ===================================================================== */
+      function computeFacturaMetrics(fac) {
+        const numKey = (fac.numero || "").trim().toLowerCase();
+        const abonosFac = state.abonos.filter(
+          (a) => (a.facturaNumero || "").trim().toLowerCase() === numKey
+        );
+        const pagado = abonosFac.reduce((acc, a) => acc + (Number(a.monto) || 0), 0);
+        const valor = Number(fac.valor) || 0;
+        const nc = Number(fac.notasCredito) || 0;
+        const desc = Number(fac.descuento) || 0;
+        const neto = Math.max(0, valor - nc - desc);
+        const saldo = valor - nc - desc - pagado;
+
+        let estado = "AL DÍA";
+        if (saldo <= 0) {
+          estado = "PAGADA";
+        } else {
+          const hoy = parseDateLocal(todayISO());
+          const vence = parseDateLocal(fac.vencimiento);
+          if (vence && hoy) {
+            const diffDays = Math.ceil((vence.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
+            if (diffDays < 0) estado = "VENCIDA";
+            else if (diffDays <= 7) estado = "POR VENCER";
+            else estado = "AL DÍA";
+          }
+        }
+
+        return { valor, nc, desc, neto, pagado, saldo, estado, abonosFac };
+      }
+
+      function computeNextCutoffDate(diaCorte) {
+        const day = Math.min(31, Math.max(1, Number(diaCorte) || 1));
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = now.getMonth();
+        const todayNum = now.getDate();
+
+        let targetMonth = todayNum <= day ? m : m + 1;
+        let targetYear = y;
+        if (targetMonth > 11) {
+          targetMonth = 0;
+          targetYear += 1;
+        }
+        const lastDayOfTarget = new Date(targetYear, targetMonth + 1, 0).getDate();
+        const finalDay = Math.min(day, lastDayOfTarget);
+        const iso = `${targetYear}-${String(targetMonth + 1).padStart(2, "0")}-${String(finalDay).padStart(2, "0")}`;
+        return formatDateCO(iso);
+      }
+
+      /* =====================================================================
+         5. RENDERIZADO DE VISTAS
+      ===================================================================== */
+      function renderAll() {
+        const enriched = state.facturas.map((f) => ({ ...f, ...computeFacturaMetrics(f) }));
+        const activas = enriched.filter((f) => f.estado !== "PAGADA");
+        const pagadas = enriched.filter((f) => f.estado === "PAGADA");
+
+        document.getElementById("cntFacturas").textContent = activas.length;
+        document.getElementById("cntAbonos").textContent = state.abonos.length;
+        document.getElementById("cntGastos").textContent = state.gastos_fijos.length;
+        document.getElementById("cntProveedores").textContent = state.proveedores.length;
+        document.getElementById("cntArchivador").textContent = pagadas.length;
+
+        updateDatalists(activas);
+        renderTablero(activas);
+        renderFacturas(activas);
+        renderAbonos();
+        renderGastos();
+        renderProveedores(activas);
+        renderArchivador(pagadas);
+      }
+
+      function updateDatalists(activas) {
+        const dlProv = document.getElementById("listaProveedores");
+        const names = new Set(state.proveedores.map((p) => p.nombre));
+        state.facturas.forEach((f) => { if (f.proveedor) names.add(f.proveedor); });
+        dlProv.innerHTML = Array.from(names)
+          .sort()
+          .map((n) => `<option value="${escapeHTML(n)}"></option>`)
+          .join("");
+
+        const dlFac = document.getElementById("listaFacturasActivas");
+        dlFac.innerHTML = activas
+          .map((f) => `<option value="${escapeHTML(f.numero)}">${escapeHTML(f.proveedor)} - Saldo ${formatCOP(f.saldo)}</option>`)
+          .join("");
+      }
+
+      function renderTablero(activas) {
+        // Excluir facturas de origen CONCESIONARIO en KPIs y resumen mensual
+        const sinConc = activas.filter(
+          (f) => (f.origen || "").toUpperCase() !== "CONCESIONARIO"
+        );
+
+        const vencidas = sinConc.filter((f) => f.estado === "VENCIDA");
+        const porVencer = sinConc.filter((f) => f.estado === "POR VENCER");
+        const gastosPend = state.gastos_fijos.filter((g) => g.estado !== "PAGADO");
+
+        const sumSaldo = (arr) => arr.reduce((a, b) => a + Math.max(0, b.saldo), 0);
+
+        document.getElementById("kpiVencida").textContent = formatCOP(sumSaldo(vencidas));
+        document.getElementById("kpiVencidaSub").textContent = `${vencidas.length} factura(s) vencida(s) (sin concesionario)`;
+
+        document.getElementById("kpiPorVencer").textContent = formatCOP(sumSaldo(porVencer));
+        document.getElementById("kpiPorVencerSub").textContent = `${porVencer.length} factura(s) ≤ 7 días (sin concesionario)`;
+
+        const totalGastosPend = gastosPend.reduce((a, g) => a + (Number(g.valor) || 0), 0);
+        document.getElementById("kpiGastosPend").textContent = formatCOP(totalGastosPend);
+        document.getElementById("kpiGastosPendSub").textContent = `${gastosPend.length} gasto(s) pendiente(s)`;
+
+        document.getElementById("kpiDeudaTotal").textContent = formatCOP(sumSaldo(sinConc));
+        document.getElementById("kpiDeudaTotalSub").textContent = `${sinConc.length} factura(s) activa(s) (sin concesionario)`;
+
+        // Resumen por mes de vencimiento (todas las facturas no concesionario)
+        const allSinConc = state.facturas
+          .filter((f) => (f.origen || "").toUpperCase() !== "CONCESIONARIO")
+          .map((f) => ({ ...f, ...computeFacturaMetrics(f) }));
+
+        const byMonth = {};
+        allSinConc.forEach((f) => {
+          const ym = (f.vencimiento || "Sin fecha").slice(0, 7);
+          if (!byMonth[ym]) byMonth[ym] = { facturado: 0, pagado: 0, saldo: 0 };
+          byMonth[ym].facturado += f.neto;
+          byMonth[ym].pagado += f.pagado;
+          byMonth[ym].saldo += Math.max(0, f.saldo);
+        });
+
+        const monthKeys = Object.keys(byMonth).sort();
+        const tbMes = document.getElementById("tbResumenMes");
+        if (!monthKeys.length) {
+          tbMes.innerHTML = `<tr><td colspan="4" class="empty">Sin datos registrados</td></tr>`;
+        } else {
+          tbMes.innerHTML = monthKeys
+            .map((ym) => {
+              let label = ym;
+              if (/^\d{4}-\d{2}$/.test(ym)) {
+                const [y, m] = ym.split("-");
+                const d = new Date(Number(y), Number(m) - 1, 1);
+                label = d.toLocaleDateString("es-CO", { month: "long", year: "numeric" });
+                label = label.charAt(0).toUpperCase() + label.slice(1);
+              }
+              const r = byMonth[ym];
+              return `<tr>
+                <td><strong>${escapeHTML(label)}</strong></td>
+                <td class="num">${formatCOP(r.facturado)}</td>
+                <td class="num">${formatCOP(r.pagado)}</td>
+                <td class="num"><strong>${formatCOP(r.saldo)}</strong></td>
+              </tr>`;
+            })
+            .join("");
+        }
+
+        // Saldo activo por proveedor (sin concesionario)
+        const byProv = {};
+        sinConc.forEach((f) => {
+          const p = (f.proveedor || "Sin proveedor").trim();
+          if (!byProv[p]) byProv[p] = { count: 0, saldo: 0 };
+          byProv[p].count += 1;
+          byProv[p].saldo += Math.max(0, f.saldo);
+        });
+
+        const provRows = Object.entries(byProv).sort((a, b) => b[1].saldo - a[1].saldo);
+        const tbProv = document.getElementById("tbResumenProv");
+        if (!provRows.length) {
+          tbProv.innerHTML = `<tr><td colspan="3" class="empty">Sin saldos pendientes</td></tr>`;
+        } else {
+          tbProv.innerHTML = provRows
+            .map(([prov, info]) => `<tr>
+              <td><strong>${escapeHTML(prov)}</strong></td>
+              <td class="num">${info.count}</td>
+              <td class="num"><strong>${formatCOP(info.saldo)}</strong></td>
+            </tr>`)
+            .join("");
+        }
+      }
+
+      function badgeClassForEstado(est) {
+        if (est === "VENCIDA") return "badge-vencida";
+        if (est === "POR VENCER") return "badge-por-vencer";
+        if (est === "PAGADA") return "badge-pagada";
+        return "badge-al-dia";
+      }
+
+      function renderFacturas(activas) {
+        const q = document.getElementById("searchFacturas").value.trim().toLowerCase();
+        const estFilter = document.getElementById("filterEstadoFactura").value;
+        const orgFilter = document.getElementById("filterOrigenFactura").value;
+
+        const filtered = activas
+          .filter((f) => {
+            if (estFilter && f.estado !== estFilter) return false;
+            if (orgFilter === "NORMAL" && f.origen) return false;
+            if (orgFilter && orgFilter !== "NORMAL" && f.origen !== orgFilter) return false;
+            if (q) {
+              const hay = `${f.numero} ${f.fcv} ${f.proveedor} ${f.origen}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => (a.vencimiento || "").localeCompare(b.vencimiento || ""));
+
+        const tb = document.getElementById("tbFacturas");
+        if (!filtered.length) {
+          tb.innerHTML = `<tr><td colspan="11" class="empty">No se encontraron facturas activas con ese filtro.</td></tr>`;
+          return;
+        }
+
+        tb.innerHTML = filtered
+          .map((f) => {
+            const originTag = f.origen ? `<span class="badge badge-tag">${escapeHTML(f.origen)}</span>` : "";
+            const hasSup = Boolean(f.soporteId || f.soporteUrl);
+            return `<tr>
+              <td><strong>${escapeHTML(f.numero)}</strong>${originTag}</td>
+              <td>${escapeHTML(f.fcv || "—")}</td>
+              <td>${escapeHTML(f.proveedor)}</td>
+              <td>${formatDateCO(f.llegada)}</td>
+              <td>${formatDateCO(f.vencimiento)}</td>
+              <td class="num">${formatCOP(f.valor)}</td>
+              <td class="num">${formatCOP(f.nc + f.desc)}</td>
+              <td class="num">${formatCOP(f.pagado)}</td>
+              <td class="num"><strong>${formatCOP(f.saldo)}</strong></td>
+              <td><span class="badge ${badgeClassForEstado(f.estado)}">${escapeHTML(f.estado)}</span></td>
+              <td>
+                <div class="actions-cell">
+                  <button type="button" class="btn btn-sm" data-action="hist-factura" data-id="${escapeHTML(f.id)}">Historial</button>
+                  <button type="button" class="btn btn-sm" data-action="sup-item" data-col="facturas" data-id="${escapeHTML(f.id)}">${hasSup ? "Ver soporte" : "+ Soporte"}</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-action="del-item" data-col="facturas" data-id="${escapeHTML(f.id)}" data-label="factura ${escapeHTML(f.numero)}">Eliminar</button>
+                </div>
+              </td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function renderAbonos() {
+        const q = document.getElementById("searchAbonos").value.trim().toLowerCase();
+        const facByNum = {};
+        state.facturas.forEach((f) => {
+          facByNum[(f.numero || "").trim().toLowerCase()] = f;
+        });
+
+        const filtered = state.abonos
+          .filter((a) => {
+            if (!q) return true;
+            const fac = facByNum[(a.facturaNumero || "").trim().toLowerCase()];
+            const prov = fac ? fac.proveedor : "";
+            return `${a.facturaNumero} ${prov} ${a.medio} ${a.fecha}`.toLowerCase().includes(q);
+          })
+          .sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+
+        const tb = document.getElementById("tbAbonos");
+        if (!filtered.length) {
+          tb.innerHTML = `<tr><td colspan="7" class="empty">No hay abonos registrados.</td></tr>`;
+          return;
+        }
+
+        tb.innerHTML = filtered
+          .map((a) => {
+            const fac = facByNum[(a.facturaNumero || "").trim().toLowerCase()];
+            const prov = fac ? fac.proveedor : "—";
+            const hasSup = Boolean(a.soporteId || a.soporteUrl);
+            return `<tr>
+              <td>${formatDateCO(a.fecha)}</td>
+              <td><strong>${escapeHTML(a.facturaNumero)}</strong></td>
+              <td>${escapeHTML(prov)}</td>
+              <td>${escapeHTML(a.medio)}</td>
+              <td class="num"><strong>${formatCOP(a.monto)}</strong></td>
+              <td>
+                <button type="button" class="btn btn-sm" data-action="sup-item" data-col="abonos" data-id="${escapeHTML(a.id)}">${hasSup ? "Ver soporte" : "+ Soporte"}</button>
+              </td>
+              <td>
+                <button type="button" class="btn btn-sm btn-danger" data-action="del-item" data-col="abonos" data-id="${escapeHTML(a.id)}" data-label="abono de ${formatCOP(a.monto)}">Eliminar</button>
+              </td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function renderGastos() {
+        const q = document.getElementById("searchGastos").value.trim().toLowerCase();
+        const filtered = state.gastos_fijos
+          .filter((g) => !q || `${g.concepto} ${g.cuenta} ${g.estado}`.toLowerCase().includes(q))
+          .sort((a, b) => (Number(a.diaCorte) || 1) - (Number(b.diaCorte) || 1));
+
+        const tb = document.getElementById("tbGastos");
+        if (!filtered.length) {
+          tb.innerHTML = `<tr><td colspan="7" class="empty">No hay gastos fijos registrados. Agrega uno en la pestaña Registros.</td></tr>`;
+          return;
+        }
+
+        tb.innerHTML = filtered
+          .map((g) => {
+            const isPaid = g.estado === "PAGADO";
+            const hasSup = Boolean(g.soporteId || g.soporteUrl);
+            return `<tr>
+              <td><strong>${escapeHTML(g.concepto)}</strong></td>
+              <td>Día ${escapeHTML(g.diaCorte)}</td>
+              <td>${computeNextCutoffDate(g.diaCorte)}</td>
+              <td>${escapeHTML(g.cuenta || "—")}</td>
+              <td class="num"><strong>${formatCOP(g.valor)}</strong></td>
+              <td>
+                <button type="button" class="btn btn-sm" data-action="toggle-gasto" data-id="${escapeHTML(g.id)}" style="background:${isPaid ? "var(--ok-bg)" : "var(--warn-bg)"};color:${isPaid ? "var(--ok-text)" : "var(--warn-text)"};border:none;">
+                  ${escapeHTML(g.estado)}
+                </button>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button type="button" class="btn btn-sm" data-action="sup-item" data-col="gastos_fijos" data-id="${escapeHTML(g.id)}">${hasSup ? "Ver soporte" : "+ Soporte"}</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-action="del-item" data-col="gastos_fijos" data-id="${escapeHTML(g.id)}" data-label="gasto ${escapeHTML(g.concepto)}">Eliminar</button>
+                </div>
+              </td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function renderProveedores(activas) {
+        const q = document.getElementById("searchProveedores").value.trim().toLowerCase();
+        const saldoByProv = {};
+        activas.forEach((f) => {
+          const k = (f.proveedor || "").trim().toLowerCase();
+          saldoByProv[k] = (saldoByProv[k] || 0) + Math.max(0, f.saldo);
+        });
+
+        const filtered = state.proveedores
+          .filter((p) => !q || `${p.nombre} ${p.banco} ${p.cuenta} ${p.nota}`.toLowerCase().includes(q))
+          .sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
+
+        const tb = document.getElementById("tbProveedores");
+        if (!filtered.length) {
+          tb.innerHTML = `<tr><td colspan="7" class="empty">No se encontraron proveedores.</td></tr>`;
+          return;
+        }
+
+        tb.innerHTML = filtered
+          .map((p) => {
+            const saldo = saldoByProv[(p.nombre || "").trim().toLowerCase()] || 0;
+            return `<tr>
+              <td><strong>${escapeHTML(p.nombre)}</strong></td>
+              <td>${escapeHTML(p.banco || "—")}</td>
+              <td>${escapeHTML(p.cuenta || "—")}</td>
+              <td>${p.plazo ? escapeHTML(p.plazo) + " días" : "—"}</td>
+              <td>${escapeHTML(p.nota || "—")}</td>
+              <td class="num"><strong>${formatCOP(saldo)}</strong></td>
+              <td>
+                <button type="button" class="btn btn-sm btn-danger" data-action="del-item" data-col="proveedores" data-id="${escapeHTML(p.id)}" data-label="proveedor ${escapeHTML(p.nombre)}">Eliminar</button>
+              </td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function renderArchivador(pagadas) {
+        const q = document.getElementById("searchArchivador").value.trim().toLowerCase();
+        const filtered = pagadas.filter(
+          (f) => !q || `${f.numero} ${f.fcv} ${f.proveedor}`.toLowerCase().includes(q)
+        );
+
+        const tb = document.getElementById("tbArchivador");
+        if (!filtered.length) {
+          tb.innerHTML = `<tr><td colspan="8" class="empty">Aún no hay facturas saldadas en el archivador.</td></tr>`;
+          return;
+        }
+
+        tb.innerHTML = filtered
+          .map((f) => `<tr>
+            <td><strong>${escapeHTML(f.numero)}</strong></td>
+            <td>${escapeHTML(f.fcv || "—")}</td>
+            <td>${escapeHTML(f.proveedor)}</td>
+            <td>${formatDateCO(f.vencimiento)}</td>
+            <td class="num">${formatCOP(f.neto)}</td>
+            <td class="num"><strong>${formatCOP(f.pagado)}</strong></td>
+            <td><span class="badge badge-pagada">PAGADA</span></td>
+            <td>
+              <div class="actions-cell">
+                <button type="button" class="btn btn-sm" data-action="hist-factura" data-id="${escapeHTML(f.id)}">Historial abonos</button>
+                <button type="button" class="btn btn-sm" data-action="sup-item" data-col="facturas" data-id="${escapeHTML(f.id)}">Soporte</button>
+              </div>
+            </td>
+          </tr>`)
+          .join("");
+      }
+
+      /* =====================================================================
+         6. MODALES: HISTORIAL, SOPORTE (VER / ADJUNTAR / CAMBIAR), CONFIRMACIÓN
+      ===================================================================== */
+      function openModal(title, html) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").innerHTML = html;
+        document.getElementById("modalBackdrop").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
+
+      function showFacturaHistory(facId) {
+        const fac = state.facturas.find((f) => f.id === facId);
+        if (!fac) return;
+        const m = computeFacturaMetrics(fac);
+
+        const rows = m.abonosFac.length
+          ? m.abonosFac
+              .sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""))
+              .map((a) => `<tr>
+                <td>${formatDateCO(a.fecha)}</td>
+                <td>${escapeHTML(a.medio)}</td>
+                <td class="num"><strong>${formatCOP(a.monto)}</strong></td>
+              </tr>`)
+              .join("")
+          : `<tr><td colspan="3" class="empty">Esta factura aún no tiene abonos registrados.</td></tr>`;
+
+        openModal(
+          `Historial factura ${fac.numero} - ${fac.proveedor}`,
+          `<div style="margin-bottom:12px;font-size:0.86rem;">
+            <div><strong>Valor original:</strong> ${formatCOP(m.valor)} | <strong>NC/Desc:</strong> ${formatCOP(m.nc + m.desc)}</div>
+            <div><strong>Total pagado:</strong> ${formatCOP(m.pagado)} | <strong>Saldo:</strong> ${formatCOP(m.saldo)}</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Medio</th><th class="num">Monto</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`
+        );
+      }
+
+      async function openSupportModal(colName, itemId) {
+        const item = state[colName].find((x) => x.id === itemId);
+        if (!item) return;
+
+        let previewHtml = `<p style="color:var(--text-muted);font-size:0.85rem;">Sin soporte adjunto actualmente.</p>`;
+        if (item.soporteUrl) {
+          previewHtml = `<p style="margin-bottom:8px;"><a href="${escapeHTML(item.soporteUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Abrir enlace externo</a></p>`;
+        }
+
+        if (item.soporteId) {
+          const storage = getArtifactStorage();
+          let resolvedUrl = "";
+          let mime = "";
+
+          if (storage && typeof storage.getUrl === "function") {
+            try {
+              resolvedUrl = await storage.getUrl(item.soporteId);
+            } catch (e) {
+              resolvedUrl = "";
+            }
+          }
+
+          if (!resolvedUrl) {
+            const localMap = getLocalFilesMap();
+            const entry = localMap[item.soporteId];
+            if (entry) {
+              resolvedUrl = entry.dataUrl;
+              mime = entry.mime || "";
+            }
+          }
+
+          if (resolvedUrl) {
+            if (mime === "application/pdf" || resolvedUrl.startsWith("data:application/pdf")) {
+              previewHtml += `<div class="support-preview"><iframe src="${escapeHTML(resolvedUrl)}" style="width:100%;height:340px;border:1px solid var(--border);border-radius:8px;"></iframe></div>`;
+            } else {
+              previewHtml += `<div class="support-preview"><img src="${escapeHTML(resolvedUrl)}" alt="Soporte adjunto" /></div>`;
+            }
+          }
+        }
+
+        openModal(
+          "Soporte del registro",
+          `${previewHtml}
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+          <form id="formUpdateSupport">
+            <div class="form-group">
+              <label for="updSoporteFile">Adjuntar o reemplazar foto / PDF</label>
+              <input type="file" id="updSoporteFile" accept="image/*,application/pdf" />
+            </div>
+            <div class="form-group">
+              <label for="updSoporteUrl">Enlace externo del soporte</label>
+              <input type="url" id="updSoporteUrl" value="${escapeHTML(item.soporteUrl || "")}" placeholder="https://..." />
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar soporte</button>
+          </form>`
+        );
+
+        document.getElementById("formUpdateSupport").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const fIn = document.getElementById("updSoporteFile");
+          const uIn = document.getElementById("updSoporteUrl");
+          const res = await processAndStoreSupport(fIn, uIn);
+          const updated = {
+            ...item,
+            soporteId: res.soporteId || item.soporteId || "",
+            soporteUrl: res.soporteUrl
+          };
+          await persistItem(colName, updated);
+          closeModal();
+          showToast("Soporte actualizado correctamente.");
+        });
+      }
+
+      function confirmDelete(colName, itemId, label) {
+        openModal(
+          "Confirmar eliminación",
+          `<p style="margin-bottom:14px;font-size:0.9rem;">¿Seguro que deseas eliminar <strong>${escapeHTML(label)}</strong>? Esta acción no se puede deshacer.</p>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn" id="btnCancelDel">Cancelar</button>
+            <button type="button" class="btn btn-danger" id="btnConfirmDel">Sí, eliminar</button>
+          </div>`
+        );
+        document.getElementById("btnCancelDel").onclick = closeModal;
+        document.getElementById("btnConfirmDel").onclick = async () => {
+          await removeItem(colName, itemId);
+          closeModal();
+          showToast("Registro eliminado.");
+        };
+      }
+
+      /* =====================================================================
+         7. EVENTOS DE FORMULARIOS Y NAVEGACIÓN
+      ===================================================================== */
+      function initEvents() {
+        // Navegación por pestañas
+        document.getElementById("mainNav").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (!btn) return;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.query
